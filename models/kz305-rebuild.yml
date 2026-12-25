@@ -583,7 +583,7 @@ connectors:
   #   SP_HOT             8.09 sq mm in an 8 GA, published as 8.37
   #   SP_SW             11.78 sq mm in a 6 GA, published as 13.30 - soldered too
   #   SP_GND PDM group   6.54 sq mm in an 8 GA - its other groups are not settled
-  #   SP_SIG_L SP_SIG_R  5.23 sq mm in an 8 GA - ⚠️ 38% UNDER, pull-test [OPEN]
+  #   SP_SIG_L SP_SIG_R  5.23 sq mm in an 8 GA - ⚠️ 37% UNDER, pull-test [OPEN]
   # NOT RATED for other reasons: SP_TAIL would fail, SP_YR is a bullet and
   # SP_POD_GND is inside the retained pigtail.
   SP_HOT:

@@ -185,7 +185,8 @@ Fine-strand **welding** cable preferred for flexibility around the engine.
 take every wire at a node in from the *same* end and crimp once, so one splice
 serves a whole node instead of a cascade of two-into-ones.
 
-**About $10 against $25.20**, and 14 crimps instead of 35.
+**About $10 against $25.20**, and 13 crimps instead of 35, plus the
+`SP_GND` groups still TBD.
 
 ⚠️ **It also makes the drawing honest.** `SP_HOT` and `SP_SW` are modelled as
 single nodes with a note that the cascade was a build form. With a parallel
@@ -248,7 +249,7 @@ node:
 |---|---|---|---|
 | seven 3-wire nodes | 3.93 mm² | 12-10 | 3.31–5.26 — in range |
 | `SP_TAIL` | 2.62 mm² | 12-10 | 3.31–5.26 — ⚠️ **below it** |
-| `SP_SIG_L` `SP_SIG_R` | 5.23 mm² | 8 GA | 8.37 — ⚠️ **38% under** |
+| `SP_SIG_L` `SP_SIG_R` | 5.23 mm² | 8 GA | 8.37 — ⚠️ **37% under** |
 | `SP_GND` PDM group | 6.54 mm² | 8 GA | 8.37 — 22% under |
 | `SP_HOT` | 8.09 mm² | 8 GA | 8.37 — 3% under |
 | `SP_SW` | 11.78 mm² | 6 GA | 13.30 — 11% under, soldered as well |
@@ -290,7 +291,8 @@ Buy a few 6 GA either way; they are pennies and the fallback costs nothing.
 | Parallel splice **6 GA** | — | **5** | ~2.75 |
 
 ≈ **$13**, against $25.20 for step-down butt splices — and **13 crimps** rather
-than 35: nine 12-10, three 8 GA, one 6 GA.
+than 35: eight 12-10, four 8 GA, one 6 GA. The `SP_GND` groups still TBD add to
+that.
 
 ⚠️ **Make the first crimp a deliberate test** anyway. The 10% insertion allowance
 is a convention, not a datasheet figure.
@@ -308,10 +310,10 @@ side and the barrel's far end has nothing holding it.
 
 | Need | Size | Item | Qty |
 |---|---|---|---|
-| 14 splices | **3/8″** | `W5DL-3/8-0` | 2 × 4 ft |
+| 13 splices, plus the TBD `SP_GND` groups | **3/8″** | `W5DL-3/8-0` | 2 × 4 ft |
 | Ring terminal necks | **3/16″** | `W5DL-3/16-0` | 2 × 4 ft |
 
-Parallel splices are "shorty" and there are 15 rather than 35 joints, so this
+Parallel splices are "shorty" and there are 13 rather than 35 crimps so far, so this
 drops from 3 lengths of 3/8″ to 2.
 
 ⚠️ **1/4″ still will not go over a splice** — 6.3 mm supplied against a ~6 mm
