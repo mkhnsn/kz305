@@ -35,6 +35,18 @@ connectors:
   A: {type: Y, pinlabels: [p]}
 """
 
+MISFIT = """
+connectors:
+  A: {type: X, pinlabels: [p], fits: {awg: 18-16}}
+  B: {type: Y, pinlabels: [p]}
+cables:
+  W_TOO_BIG: {gauge: 12 AWG, colors: [RD]}
+connections:
+  - - A: [1]
+    - W_TOO_BIG: [1]
+    - B: [1]
+"""
+
 
 def render(*args):
     return subprocess.run(
@@ -100,6 +112,14 @@ def test_duplicate_key_within_a_file_fails_the_build(tmp_path):
     assert result.returncode != 0
     # Reported against the file being edited, not the merged text.
     assert "line 4" in result.stdout + result.stderr
+
+
+def test_wire_outside_a_rated_range_fails_the_build(tmp_path):
+    misfit = write(tmp_path, "misfit.yml", MISFIT)
+    result = render_files(tmp_path, misfit)
+    assert result.returncode != 0
+    assert "W_TOO_BIG" in result.stderr
+    assert "Traceback" not in result.stderr
 
 
 def test_unknown_format_code_fails_the_build(tmp_path):

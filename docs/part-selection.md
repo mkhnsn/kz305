@@ -75,7 +75,8 @@ unproven, and the only argument for it (series regulation) is met by the SH775.
 
 ### Parts and quantities
 
-Design quantities are on the `PDM` node in the model and are authoritative. The
+Design quantities are on the `PDM` and `K_MAIN` nodes in the model and are
+authoritative; `K_MAIN` carries four of the terminals. The
 order was placed 3 Sep and received complete from **ConnectorID**, an authorised
 MTA distributor that stocks every line.
 

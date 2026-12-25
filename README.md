@@ -67,12 +67,19 @@ The fork's `--merge` combines sources at the **data level** instead, and its
 | A duplicate key inside one file | `DuplicateKeyError` |
 | A component left out of every connection set | `UnreferencedComponentsError` |
 | A setting given different values in two files | `ConflictingValueError` |
+| A wire outside the range its terminal, seal or splice is rated for | `WireFitError` |
 | An unknown output format code | `build.py` |
 
 `build.py` adds only the last row. It is the project layer on top of the fork:
 it reads `harness.yml` so no flags have to be remembered, resolves each model's
 source globs, and reports line numbers against the file being edited rather than
 against the merged text. The merging and every other guard live in WireViz.
+
+The wire check only covers parts that carry a `fits` range, and it reads
+insulation size from `od` on the wire templates. See
+[Wire fit](https://github.com/unstable-studios/WireViz/blob/v0.6.0/docs/syntax.md#wire-fit)
+for the syntax. A part with no `fits` is not checked. The splices left out on
+purpose are listed with the reason above `SP_HOT` in the rebuild model.
 
 Add `--dump FILE` to see the merged YAML that WireViz actually received.
 

@@ -68,12 +68,13 @@ Every node a wire lands on. `Where` is mm from the headlight datum, then mm out 
 
 ### What to crimp on
 
-Only where the model names a terminal. Everything else takes the sealed 090 terminal that ships with its housing — `docs/connector-order.md`.
+Only where the model names a terminal. Everything else takes the sealed 090 terminal that ships with its housing — `docs/connector-order.md`. The `PDM` row also covers the other relay cavities, `K_COIL`, `K_HORN`, `K_HI` and `K_LO`.
 
 | Node | Terminal |
 |---|---|
+| `K_MAIN` | MTA 1708338-L — Sealed 2.8mm, 1.0-2.0 sq mm (18-16 AWG) — **87 NO, 86 COIL+, 85 COIL-** only |
+| `K_MAIN` | MTA 1708339-L — Sealed 2.8mm, 2.5-4.0 sq mm (14-12 AWG) — **30 COMMON** only |
 | `PDM` | MTA 1708338-L — Sealed 2.8mm, 1.0-2.0 sq mm (18-16 AWG) |
-| `PDM` | MTA 1708339-L — Sealed 2.8mm, 2.5-4.0 sq mm (14-12 AWG) |
 | `RR` | Shindengen mating pigtail, FH009-FH020 family |
 
 ## Every wire, both ends
