@@ -69,8 +69,8 @@ def test_every_model_in_the_manifest_renders(tmp_path):
 
 
 def test_factory_renders_without_a_bom(tmp_path):
-    # The factory model carries no lengths by design. WireViz has no "length
-    # unknown" state, so a BOM would print 0 m and read as measured.
+    # The factory model carries no lengths by design, so every wire row in a
+    # BOM file would read "?", and nothing gets built from it.
     render("factory", "-o", tmp_path)
     assert not (tmp_path / "kz305-factory.bom.tsv").exists()
 

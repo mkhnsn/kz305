@@ -144,8 +144,7 @@ templates:
 
   # ---- wire gauges -------------------------------------------------
   # Gauge only. length_unit lives in the rebuild file, which is the one
-  # that gets cut; the factory model carries no lengths at all so the
-  # BOM cannot report a fabricated zero.
+  # that gets cut; the factory model carries no lengths at all.
   # WIRE DECIDED 1 Sep 2026: TXL from Prowire. Thin-wall XLPE, 125 C, SAE
   # J1128. The choice is not only thermal - TXL's thin wall sets the MTA
   # cavity SEAL size, and GXL or SXL in the same gauge would need a
