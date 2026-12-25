@@ -78,8 +78,8 @@ against the merged text. The merging and every other guard live in WireViz.
 The wire check only covers parts that carry a `fits` range, and it reads
 insulation size from `od` on the wire templates. See
 [Wire fit](https://github.com/unstable-studios/WireViz/blob/v0.6.0/docs/syntax.md#wire-fit)
-for the syntax. Parts without a published range are left unrated, with the
-reason in a comment.
+for the syntax. A part with no `fits` is not checked. The splices left out on
+purpose are listed with the reason above `SP_HOT` in the rebuild model.
 
 Add `--dump FILE` to see the merged YAML that WireViz actually received.
 

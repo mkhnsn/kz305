@@ -575,13 +575,17 @@ connectors:
       LOAD IS ABOUT 5-8A across eighteen 16 AWG returns.
       ⚠️ THE CHARGING RETURN IS NOT HERE. W_RR_GND goes direct to the bolted point - see GND.
   # SPLICE RATINGS come from Molex's product pages [spec 24 Dec 2026]. 19205-0003,
-  # the 12-10, is published as a range, 3.31-5.26 sq mm, so the eight 3-wire nodes
-  # carry it as `fits`. The check adds up the copper in the barrel; it cannot tell
-  # whether the strands will go in the bore - docs/prowire-order.md covers that.
+  # the 12-10, is published as a range, 3.31-5.26 sq mm, so the seven 3-wire
+  # crimps carry it as `fits`. The check adds up the copper in the barrel; it
+  # cannot tell whether the strands will go in the bore - docs/prowire-order.md
+  # covers that.
   # NOT RATED, because Molex gives one size and no range for these barrels:
   #   SP_HOT             8.09 sq mm in an 8 GA, published as 8.37
-  #   SP_SIG_L SP_SIG_R  5.23 sq mm in an 8 GA, published as 8.37
-  #   SP_SW             11.78 sq mm in a 6 GA, published as 13.30
+  #   SP_SW             11.78 sq mm in a 6 GA, published as 13.30 - soldered too
+  #   SP_GND PDM group   6.54 sq mm in an 8 GA - its other groups are not settled
+  #   SP_SIG_L SP_SIG_R  5.23 sq mm in an 8 GA - ⚠️ 38% UNDER, pull-test [OPEN]
+  # NOT RATED for other reasons: SP_TAIL would fail, SP_YR is a bullet and
+  # SP_POD_GND is inside the retained pigtail.
   SP_HOT:
     style: simple
     type: Splice
@@ -610,8 +614,8 @@ connectors:
       motorcycle that difference is the whole reason this rebuild bans bullets on the main path.
       The old harness did NOT fail at a splice; it failed at a separable bullet with a gauge step
       in it.
-      THE RULE FOR EVERY OTHER NODE: a parallel splice - 12-10 GA for two or three wires, 8 GA for
-      four or five, see docs/prowire-order.md. SP_SW's nine went in one larger barrel. SP_GND is
+      THE RULE FOR EVERY OTHER NODE: a parallel splice - 12-10 GA for three wires, 8 GA for four or
+      five, see docs/prowire-order.md. SP_TAIL's two underfill a 12-10 - see SP_TAIL. SP_SW's nine went in one larger barrel. SP_GND is
       too many for one crimp and is built as several - see SP_GND.
   SP_SW:
     style: simple
@@ -746,6 +750,7 @@ connectors:
     mpn: SH775
     pn: "4012941"
     pinlabels: [AC1, AC2, AC3, DC+, GND]
+    fits: {mm2: 2.0-8.0}  # Furukawa QLW 250 - docs/connector-order.md
     additional_components:
       # qty derives from the drawing, so these self-correct if AC3 is ever used.
       - type: Terminal
@@ -1161,10 +1166,7 @@ connectors:
     subtype: high-beam net - lamp plus indicator
     notes: The HI output feeds the headlight filament AND the dash indicator, so the indicator follows the beam rather than the switch. Same shape as stock, which took it off the same net.
 
-  # ⚠️ NOT RATED BECAUSE IT WOULD FAIL. Two 16 AWG are 2.62 sq mm and the 12-10
-  # barrel starts at 3.31. The 16-14 is not the answer: its 2.30mm bore will not
-  # take two. Folding one wire back makes 3.93, which is in range. Pull-test the
-  # crimp, then settle it. [OPEN]
+  # NOT RATED BECAUSE IT WOULD FAIL - see the note.
   SP_TAIL:
     style: simple
     type: Splice
@@ -1175,6 +1177,9 @@ connectors:
       PARK with everything else dead, exactly as stock - and the ign_switch note's "preserve park
       function" is a drawn circuit rather than an intention.
       THE TAIL LAMP ONLY. The meter lamps are switched and hang on SP_MTR instead.
+      ⚠️ TWO WIRES UNDERFILL THE 12-10 BARREL. Two 16 AWG are 2.62 sq mm and Molex's range starts at
+      3.31 [spec 24 Dec 2026]. The 16-14 is not the answer: its 2.30mm bore will not take two. Folding
+      one wire back makes 3.93, which is in range. TEST-CRIMP ON SCRAP AND PULL-TEST. [OPEN]
 
   SP_MTR:
     style: simple
@@ -1282,10 +1287,10 @@ connectors:
       connection sets, because it IS one - and because the make-before-break blip puts both beams on
       this node at once. Size it and F5 for both, not for one.
 
+  # Not rated: it is a bullet, not a crimp, and no part is chosen yet (#65).
   SP_YR:
     style: simple
     type: Splice
-    fits: {awg: 12-10}
     subtype: Y/R coil feed - EI TAP POINT
     notes: |-
       Factory topology preserved - the kill switch output feeds both coils here, which is what makes the

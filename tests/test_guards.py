@@ -118,7 +118,8 @@ def test_wire_outside_a_rated_range_fails_the_build(tmp_path):
     misfit = write(tmp_path, "misfit.yml", MISFIT)
     result = render_files(tmp_path, misfit)
     assert result.returncode != 0
-    assert "W_TOO_BIG" in result.stdout + result.stderr
+    assert "W_TOO_BIG" in result.stderr
+    assert "Traceback" not in result.stderr
 
 
 def test_unknown_format_code_fails_the_build(tmp_path):

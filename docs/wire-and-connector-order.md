@@ -5,7 +5,7 @@
 > Current order sheets:
 > - **Wire:** `docs/prowire-order.md` (all 16 AWG, plus 14 and 12 where noted)
 > - **Connectors:** `docs/connector-order.md` (sealed 090, Cycle Terminal / Corsa)
-> - **PDM:** the `PDM` additional components in `models/kz305-rebuild.yml`
+> - **PDM:** the `PDM` and `K_MAIN` additional components in `models/kz305-rebuild.yml`
 >
 > Kept for its supplier notes. Everything below this box is historical.
 

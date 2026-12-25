@@ -24,7 +24,7 @@ import yaml
 
 import wireviz.wireviz as wv
 from wireviz import wv_merge, wv_yaml
-from wireviz.wv_errors import DuplicateKeyError, UnreferencedComponentsError, WireVizError
+from wireviz.wv_errors import DuplicateKeyError, UnreferencedComponentsError, WireFitError, WireVizError
 
 MANIFEST = "harness.yml"
 FORMAT_CODES = {"g": "gv", "h": "html", "p": "png", "s": "svg", "t": "tsv"}
@@ -95,6 +95,8 @@ def build(name, sources, common_path, output_name, output_dir, formats,
             output_name=output_name,
             strict=strict,
         )
+    except WireFitError as e:
+        sys.exit(f"error: {e}")
     except UnreferencedComponentsError as e:
         one = len(e.components) == 1
         sys.exit(

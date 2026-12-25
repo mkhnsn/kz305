@@ -149,7 +149,8 @@ def terminals_for(conn):
             mpn = comp.get("mpn")
             ident = " ".join(x for x in (maker, mpn) if x)
             sub = head(comp.get("subtype"), 70)
-            out.append(" — ".join(x for x in (ident, sub) if x))
+            pins = ", ".join(str(p) for p in comp.get("pins") or [])
+            out.append(" — ".join(x for x in (ident, sub, pins and f"**{pins}** only") if x))
     return out
 
 
@@ -283,7 +284,8 @@ def main():
     if rows:
         w("### What to crimp on\n")
         w("Only where the model names a terminal. Everything else takes the sealed 090 "
-          "terminal that ships with its housing — `docs/connector-order.md`.\n")
+          "terminal that ships with its housing — `docs/connector-order.md`. The `PDM` row "
+          "also covers the other relay cavities, `K_COIL`, `K_HORN`, `K_HI` and `K_LO`.\n")
         w("| Node | Terminal |")
         w("|---|---|")
         for node, t in rows:

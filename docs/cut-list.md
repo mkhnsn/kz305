@@ -128,7 +128,7 @@ A parallel splice is ONE crimp with every member present, so a node waits for it
 | Node | Where | Members | PDM | Other | Form | When |
 |---|---|---|---|---|---|---|
 | `SP_SW` | beside the PDM | 9 | `W_SW_BUS`, `W_SW_F2`, `W_SW_F3`, `W_SW_F6`, `W_SW_F7`, `W_SW_F8`, `W_SW_F9`, `W_SW_F10`, `W_SW_F11` | — | one parallel splice, all 9 in one barrel, crimped then solder-flooded | ✅ Built 19 Sep 2026 |
-| `SP_GND` | beside the PDM | 20 | `W_KMAIN_GND`, `W_K_GND`, `W_KHI_GND`, `W_KLO_GND` | 16 wires from the second table | parallel splices, one per group - PDM group: 8 GA, the four coil grounds + the lead out. Other groups TBD | PDM group **now**. The rest TBD - do not cut |
+| `SP_GND` | beside the PDM | 20 | `W_KMAIN_GND`, `W_K_GND`, `W_KHI_GND`, `W_KLO_GND` | 16 wires from the second table | parallel splices, one per group - PDM group: 8 GA, the four coil grounds + the lead out. Other groups TBD | PDM group **now**. The rest TBD - do not cut — ⚠️ PULL-TEST the PDM group - five 16 AWG are 6.54 mm² in a barrel sold for 8.37 |
 | `SP_HOT` | beside the PDM | 5 | `W_MAIN_SW_FEED`, `W_HOT_F1`, `W_HOT_F4`, `W_HOT_F5` | `W_MAIN_OUT` | 8 GA parallel splice (5) | Wait for `W_MAIN_OUT` — ⚠️ TEST-CRIMP ON SCRAP FIRST - two 14 AWG and three 16 AWG is tighter than the barrel was sized for |
 | `SP_HEAD` | beside the PDM - F5 out to both beam relays | 3 | `W_HEAD_SUPPLY`, `W_HI_PWR`, `W_LO_PWR` | — | 12-10 GA parallel splice (3) | **Now** |
 | `SP_RLY` | beside the PDM | 3 | `W_RLY_PWR`, `W_HORN_COIL` | `W_DIM_COMMON` | 12-10 GA parallel splice (3) | Wait for `W_DIM_COMMON` |
@@ -138,9 +138,9 @@ A parallel splice is ONE crimp with every member present, so a node waits for it
 | `SP_YR` | B03 | 3 | — | `W_YR_OUT`, `W_COIL_L`, `W_COIL_R` | double-female bullet, the stock B03 form - toolless, the EI tap (#65) | When the loom is dressed |
 | `SP_BRAKE` | B04 breakout, B04.2 blue merge | 3 | — | `W_BRK_OUT_F`, `W_BRK_OUT_R`, `W_BRAKE` | 12-10 GA parallel splice (3) | When the loom is dressed |
 | `SP_MTR` | in the shell | 3 | — | `W_MTR_FEED`, `W_MTR_SPD`, `W_MTR_TAC` | 12-10 GA parallel splice (3) | When the loom is dressed |
-| `SP_SIG_L` | in the shell | 4 | — | `W_SIG_L`, `W_SIG_FL`, `W_SIG_RL`, `W_IND_L` | 8 GA parallel splice (4) | When the loom is dressed |
-| `SP_SIG_R` | in the shell | 4 | — | `W_SIG_R`, `W_SIG_FR`, `W_SIG_RR`, `W_IND_R` | 8 GA parallel splice (4) | When the loom is dressed |
-| `SP_TAIL` | in the shell | 2 | — | `W_TAIL_OUT`, `W_TAIL_RUN` | 12-10 GA parallel splice (2) | When the loom is dressed |
+| `SP_SIG_L` | in the shell | 4 | — | `W_SIG_L`, `W_SIG_FL`, `W_SIG_RL`, `W_IND_L` | 8 GA parallel splice (4) | When the loom is dressed — ⚠️ TEST-CRIMP ON SCRAP AND PULL-TEST FIRST - four 16 AWG are 5.23 mm² in a barrel sold for 8.37 |
+| `SP_SIG_R` | in the shell | 4 | — | `W_SIG_R`, `W_SIG_FR`, `W_SIG_RR`, `W_IND_R` | 8 GA parallel splice (4) | When the loom is dressed — ⚠️ TEST-CRIMP ON SCRAP AND PULL-TEST FIRST - four 16 AWG are 5.23 mm² in a barrel sold for 8.37 |
+| `SP_TAIL` | in the shell | 2 | — | `W_TAIL_OUT`, `W_TAIL_RUN` | 12-10 GA parallel splice (2) | When the loom is dressed — ⚠️ TEST-CRIMP ON SCRAP AND PULL-TEST FIRST - two 16 AWG are 2.62 mm² and the barrel starts at 3.31. Folding one wire back makes 3.93 |
 
 ## Heavy cable — not cut at the bench
 

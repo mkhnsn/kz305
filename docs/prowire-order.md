@@ -217,7 +217,8 @@ Minimum bore to insert N conductors, from optimal circle-in-circle packing plus
 
 ⚠️ **Drop the 16-14 entirely.** Its 2.30 mm bore will not take two 16 AWG
 conductors — they need 2.84 mm. A 16-14 *butt* splice takes one wire per end,
-which is a different geometry. Even `SP_TAIL`'s two wires go in a 12-10.
+which is a different geometry. `SP_TAIL`'s two wires go in a 12-10,
+but see below: they underfill it.
 
 **Two independent methods agree on 3 per 12-10 barrel**: 85% fill by area, and
 circle packing by diameter. Four is geometrically possible (3.11 vs 3.30) but
@@ -228,12 +229,37 @@ ends into.
 
 | Splice | Wires | Barrel |
 |---|---|---|
-| eight 3-wire nodes + `SP_TAIL` | 2–3 | **12-10** |
+| seven 3-wire nodes | 3 | **12-10** |
+| `SP_TAIL` | 2 | **12-10** — ⚠️ underfilled, see below |
+| `SP_YR` | 3 | — a double-female bullet, not a crimp (#65) |
 | `SP_SIG_L` `SP_SIG_R` | 4 | **8 GA** |
 | `SP_HOT` | 5 | **8 GA** |
 | `SP_SW` | 9 | **6 GA** — see below |
 | `SP_GND` PDM group | 5 | **8 GA** — four coil grounds + the lead out. Other groups TBD |
 | `SP_POD_GND` | 4 | — inside the retained pod pigtail |
+
+### ⚠️ Fitting the bore doesn't mean filling the barrel
+
+The sizing above asks whether the wires go **in**. A crimp also needs enough
+copper to grip. Molex's figures `[spec 24 Dec 2026]` against the copper at each
+node:
+
+| Splice | Copper | Barrel | Molex wire size |
+|---|---|---|---|
+| seven 3-wire nodes | 3.93 mm² | 12-10 | 3.31–5.26 — in range |
+| `SP_TAIL` | 2.62 mm² | 12-10 | 3.31–5.26 — ⚠️ **below it** |
+| `SP_SIG_L` `SP_SIG_R` | 5.23 mm² | 8 GA | 8.37 — ⚠️ **38% under** |
+| `SP_GND` PDM group | 6.54 mm² | 8 GA | 8.37 — 22% under |
+| `SP_HOT` | 8.09 mm² | 8 GA | 8.37 — 3% under |
+| `SP_SW` | 11.78 mm² | 6 GA | 13.30 — 11% under, soldered as well |
+
+Molex publishes one size, not a range, for the
+[8 GA](https://www.molex.com/en-us/products/part-detail/192050004) and
+[6 GA](https://www.molex.com/en-us/products/part-detail/192050006), so those are
+not proven bad. **Test-crimp on scrap and pull-test** `SP_TAIL`, `SP_SIG_L`,
+`SP_SIG_R` and the `SP_GND` group. Folding `SP_TAIL`'s wire back on itself makes
+3.93 mm², which is in the
+[12-10's](https://www.molex.com/en-us/products/part-detail/192050003) range.
 
 ### `SP_SW` is one crimp on a 6 GA
 

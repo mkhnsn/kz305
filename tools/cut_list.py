@@ -62,7 +62,8 @@ ROUND_MM = 50
 
 # Splice nodes that are not sized by the rule. Everything else is a Molex
 # Versakrimp parallel splice sized by member count: 12-10 GA for two or
-# three, 8 GA for four or five - docs/prowire-order.md section 4.
+# three, 8 GA for four or five - docs/prowire-order.md section 4. That sizes by
+# bore; SPLICE_NOTE flags the ones with too little copper for the barrel.
 SPLICE_FORM = {
     "SP_SW":  "one parallel splice, all 9 in one barrel, crimped then solder-flooded",
     "SP_GND": "parallel splices, one per group - PDM group: 8 GA, the four coil grounds + the lead out. Other groups TBD",
@@ -76,8 +77,13 @@ SPLICE_WHEN = {
 # Returns into these nodes are held: the landing is not decided, so the table
 # prints the longest case as a ceiling instead of a length to cut.
 HOLD_NODES = {"SP_GND"}
+_SIG_NOTE = "TEST-CRIMP ON SCRAP AND PULL-TEST FIRST - four 16 AWG are 5.23 mm² in a barrel sold for 8.37"
 SPLICE_NOTE = {
     "SP_HOT": "TEST-CRIMP ON SCRAP FIRST - two 14 AWG and three 16 AWG is tighter than the barrel was sized for",
+    "SP_TAIL": "TEST-CRIMP ON SCRAP AND PULL-TEST FIRST - two 16 AWG are 2.62 mm² and the barrel starts at 3.31. Folding one wire back makes 3.93",
+    "SP_SIG_L": _SIG_NOTE,
+    "SP_SIG_R": _SIG_NOTE,
+    "SP_GND": "PULL-TEST the PDM group - five 16 AWG are 6.54 mm² in a barrel sold for 8.37",
 }
 
 # node: (trunk_mm from the headlight datum, branch_mm off the trunk, basis, source)
