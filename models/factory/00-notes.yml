@@ -9,8 +9,8 @@
 #   wireviz -f hps -p kz305-common.yml kz305-factory.yml
 #
 # NO LENGTHS, and no BOM. This is a reference drawing, not a cut list.
-# WireViz defaults a missing length to 0, so a BOM here would print
-# "0 m" for every wire and read as measured. Render with -f hps.
+# WireViz shows a missing length as "?", so a BOM file here would hold
+# no wire quantity at all. Render with -f hps.
 #
 # Sources: the KZ305-A1/A2/B1/C1/D1 wiring diagram (1981 KZ305A
 # supplement, printed p.255) at 600 dpi, in the repo as

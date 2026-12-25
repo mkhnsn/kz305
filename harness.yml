@@ -7,9 +7,9 @@ output_dir: out
 
 models:
   factory:
-    # The as-built reference. Rendered WITHOUT a BOM (no `t`): it carries no
-    # lengths by design, and WireViz has no "length unknown" state, so a BOM
-    # would print 0 m and read as measured.
+    # The as-built reference. Rendered WITHOUT a BOM file (no `t`): it carries
+    # no lengths by design, so every wire row would read "?", and nothing gets
+    # bought or built from it.
     #
     # models/factory/sheets.yml splits the drawing into one sheet per
     # subsystem (the fork's native `sheets:` feature). png/svg come out as

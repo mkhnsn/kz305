@@ -14,7 +14,7 @@ fi
 
 if ! "$py" -c 'import wireviz' 2>/dev/null; then
     echo "error: wireviz is not importable by $py" >&2
-    echo "       install it with: $py -m pip install wireviz" >&2
+    echo "       install it with: $py -m pip install -r $here/requirements.txt" >&2
     exit 1
 fi
 
