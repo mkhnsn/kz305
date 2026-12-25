@@ -201,11 +201,14 @@ templates:
   # Lug holes are M6 at the relay studs and the starter motor terminal
   # [bench 11 Sep 2026]; the battery-post and star-bus ends are still open.
   # Bought long and cut to fit on the bike - no cut lengths.
+  # `od` is insulation diameter in mm, checked against each seal's `fits` range.
+  # 16 AWG is the low end of the 2.20-2.21 calipered [bench 10 Sep 2026]; the
+  # rest are the inch-column nominals above.
   w6:  &w6  {gauge: 6 AWG,  type: Battery cable - SPEC TBD}
-  w12: &w12 {gauge: 12 AWG, type: TXL, supplier: Prowire}
-  w14: &w14 {gauge: 14 AWG, type: TXL, supplier: Prowire}
-  w16: &w16 {gauge: 16 AWG, type: TXL, supplier: Prowire}
-  w18: &w18 {gauge: 18 AWG, type: TXL, supplier: Prowire}
+  w12: &w12 {gauge: 12 AWG, od: 3.23, type: TXL, supplier: Prowire}
+  w14: &w14 {gauge: 14 AWG, od: 2.59, type: TXL, supplier: Prowire}
+  w16: &w16 {gauge: 16 AWG, od: 2.2, type: TXL, supplier: Prowire}
+  w18: &w18 {gauge: 18 AWG, od: 1.98, type: TXL, supplier: Prowire}
 
   # ---- ignition ----------------------------------------------------
   coil: &coil

@@ -72,8 +72,9 @@ Only where the model names a terminal. Everything else takes the sealed 090 term
 
 | Node | Terminal |
 |---|---|
+| `K_MAIN` | MTA 1708338-L — Sealed 2.8mm, 1.0-2.0 sq mm (18-16 AWG) |
+| `K_MAIN` | MTA 1708339-L — Sealed 2.8mm, 2.5-4.0 sq mm (14-12 AWG) |
 | `PDM` | MTA 1708338-L — Sealed 2.8mm, 1.0-2.0 sq mm (18-16 AWG) |
-| `PDM` | MTA 1708339-L — Sealed 2.8mm, 2.5-4.0 sq mm (14-12 AWG) |
 | `RR` | Shindengen mating pigtail, FH009-FH020 family |
 
 ## Every wire, both ends

@@ -9,11 +9,11 @@
 # the guarantees above underneath us between two runs of ./render, and this
 # repo's drawings are a measurement record that has to re-render the same way.
 #
-# The tag goes through the git URL on purpose. A bare `wireviz==0.5.1` would
+# The tag goes through the git URL on purpose. A bare `wireviz==0.6.0` would
 # resolve against PyPI, where `wireviz` is UPSTREAM wireviz/WireViz -- a
 # different project that stops at 0.4.1 and has none of the above. The fork
 # ships its wheels as GitHub release assets, not to an index.
-wireviz @ git+https://github.com/unstable-studios/WireViz@v0.5.1
+wireviz @ git+https://github.com/unstable-studios/WireViz@v0.6.0
 
 # Test runner for the guard tests.
 pytest>=8

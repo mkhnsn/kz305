@@ -317,6 +317,7 @@ connectors:
     <<: *main_fuse
     subtype: 20A ATC, Metri-Pack 630 sealed pull-to-seat holder
     mpn: MP630 1214 ATC Set
+    fits: {awg: 14-12}
     additional_components:
       - type: Fuse
         subtype: ATC / ATO regular blade, 20A yellow - NOT MiniVal
@@ -414,19 +415,20 @@ connectors:
       # get wasted, and if the 16 AWG spool misses the green seal's 2.2mm bound
       # (#61) those circuits move to 14 AWG, which needs 1708339-L instead. Green
       # seals survive that; the terminal does not.
-      - type: Terminal
+      #
+      # ** `fits` IS THE PART'S RATED RANGE, and a wire outside it fails the
+      # render. ** It covers only wires drawn to THIS connector. The relay
+      # cavities are drawn as K_*, so each relay carries the same ratings itself.
+      - &terminal_338
+        type: Terminal
         subtype: Sealed 2.8mm, 1.0-2.0 sq mm (18-16 AWG) - 41x 16 AWG
         manufacturer: MTA
         mpn: 1708338-L
-        qty: 41
-      # ONE 14 AWG leg enters the block - W_MAIN_SW_FEED to K_MAIN's 30. W_SW_BUS
-      # went to 16 AWG with everything else, and W_MAIN_OUT terminates OUTSIDE on
-      # SP_HOT.
-      - type: Terminal
-        subtype: Sealed 2.8mm, 2.5-4.0 sq mm (14-12 AWG) - W_MAIN_SW_FEED only
-        manufacturer: MTA
-        mpn: 1708339-L
-        qty: 1
+        fits: {awg: 18-16, mm2: 1.0-2.0}
+        qty: 38  # the other 3 are listed on K_MAIN
+      # ONE 14 AWG leg enters the block - W_MAIN_SW_FEED to K_MAIN's 30, and its
+      # terminal is listed there. W_SW_BUS went to 16 AWG with everything else,
+      # and W_MAIN_OUT terminates OUTSIDE on SP_HOT.
       # 60 cavities less the 42 populated. A 4-way relay uses exactly its four
       # cavities [bench 10 Sep 2026], so every plug goes in an unwired cavity -
       # the module seals at the WIRE-ENTRY face, so nothing on top closes a hole
@@ -451,6 +453,7 @@ connectors:
         subtype: 2.8mm, insul dia 2.2-3.0mm - for 16 AWG TXL (2.26mm) and 14 AWG TXL (2.59mm)
         manufacturer: MTA
         mpn: "4550747"
+        fits: {od: 2.2-3.0}
         qty: 42
     # ⚠️ WAYS ARE APPENDED, NEVER INSERTED. Connection sets reference this
     # connector BY INDEX, so inserting a way silently repoints every
@@ -571,6 +574,14 @@ connectors:
       WHY NOT A BAR: a bar is unsealed, and water in the sleeve is what killed the original harness.
       LOAD IS ABOUT 5-8A across eighteen 16 AWG returns.
       ⚠️ THE CHARGING RETURN IS NOT HERE. W_RR_GND goes direct to the bolted point - see GND.
+  # SPLICE RATINGS come from Molex's product pages [spec 24 Dec 2026]. 19205-0003,
+  # the 12-10, is published as a range, 3.31-5.26 sq mm, so the eight 3-wire nodes
+  # carry it as `fits`. The check adds up the copper in the barrel; it cannot tell
+  # whether the strands will go in the bore - docs/prowire-order.md covers that.
+  # NOT RATED, because Molex gives one size and no range for these barrels:
+  #   SP_HOT             8.09 sq mm in an 8 GA, published as 8.37
+  #   SP_SIG_L SP_SIG_R  5.23 sq mm in an 8 GA, published as 8.37
+  #   SP_SW             11.78 sq mm in a 6 GA, published as 13.30
   SP_HOT:
     style: simple
     type: Splice
@@ -633,6 +644,7 @@ connectors:
     type: Charging fuse
     subtype: 30A ATC, Metri-Pack 630 sealed pull-to-seat holder - AT THE BATTERY END
     mpn: MP630 1214 ATC Set
+    fits: {awg: 14-12}
     pinlabels: [IN, OUT]
     additional_components:
       - type: Fuse
@@ -770,6 +782,20 @@ connectors:
     type: Relay
     subtype: Song Chuan 303-1AH-C-R1, Ultra Micro 280, 20A - seats in the PDM
     pinlabels: [30 COMMON, 87 NO, 86 COIL+, 85 COIL-]
+    # The one relay with two terminal sizes, so its four are listed here rather
+    # than on the PDM. `fits` is the green seal, which all four wires take.
+    fits: {od: 2.2-3.0}
+    additional_components:
+      - <<: *terminal_338
+        pins: [87 NO, 86 COIL+, 85 COIL-]
+        qty: 3
+      - type: Terminal
+        subtype: Sealed 2.8mm, 2.5-4.0 sq mm (14-12 AWG) - W_MAIN_SW_FEED only
+        manufacturer: MTA
+        mpn: 1708339-L
+        fits: {awg: 14-12, mm2: 2.5-4.0}
+        pins: [30 COMMON]
+        qty: 1
     notes: |-
       ** PART IDENTIFIED 6 Sep 2026: SONG CHUAN 303 SERIES, ULTRA MICRO 280. ** 303-1AH-C-xx, SPNO,
       AgSnO contacts, 16x15x23.7mm body on 2.8x0.8mm blades. Sold by Cycle Terminal as SCMR20.
@@ -806,6 +832,7 @@ connectors:
     type: Relay
     subtype: Song Chuan 303-1AH-C-R1, Ultra Micro 280, 20A - seats in the PDM
     pinlabels: [30 COMMON, 87 NO, 86 COIL+, 85 COIL-]
+    fits: {awg: 18-16, mm2: 1.0-2.0, od: 2.2-3.0}  # 1708338-L and the green seal, counted on the PDM
     notes: |-
       UPGRADE - keeps coil current out of the kill switch. The kill switch now drives this coil (~0.15A)
       instead of passing ~6A through 44-year-old contacts. Socket it and keep it accessible - if it fails
@@ -816,6 +843,7 @@ connectors:
     type: Relay
     subtype: Song Chuan 303-1AH-C-R1, Ultra Micro 280, 20A - seats in the PDM
     pinlabels: [30 COMMON, 87 NO, 86 COIL+, 85 COIL-]
+    fits: {awg: 18-16, mm2: 1.0-2.0, od: 2.2-3.0}  # 1708338-L and the green seal, counted on the PDM
     notes: |-
       UPGRADE - keeps horn current out of the left cluster. Topology CONFIRMED BY METER 28 Aug 2026,
       which is what unblocked it: the horn button return is its own black net, left bar to horn, OPEN
@@ -830,6 +858,7 @@ connectors:
     type: Relay
     subtype: Song Chuan 303-1AH-C-R1, Ultra Micro 280, 20A - seats in the PDM
     pinlabels: [30 COMMON, 87 NO, 86 COIL+, 85 COIL-]
+    fits: {awg: 18-16, mm2: 1.0-2.0, od: 2.2-3.0}  # 1708338-L and the green seal, counted on the PDM
     notes: |-
       UPGRADE - high beam. See K_LO for the pair's design notes; they are one decision, not two.
 
@@ -837,6 +866,7 @@ connectors:
     type: Relay
     subtype: Song Chuan 303-1AH-C-R1, Ultra Micro 280, 20A - seats in the PDM
     pinlabels: [30 COMMON, 87 NO, 86 COIL+, 85 COIL-]
+    fits: {awg: 18-16, mm2: 1.0-2.0, od: 2.2-3.0}  # 1708338-L and the green seal, counted on the PDM
     notes: |-
       UPGRADE - low beam, and the second half of the beam pair. TWO RELAYS RATHER THAN A CHANGEOVER:
       the dimmer SELECTS between beams instead of switching one, so a single NO relay cannot do it,
@@ -927,6 +957,7 @@ connectors:
     type: Tender fuse
     subtype: 10A ATC, Metri-Pack 630 sealed pull-to-seat holder - AT THE BATTERY END
     mpn: MP630 1214 ATC Set
+    fits: {awg: 14-12}
     pinlabels: [IN, OUT]
     additional_components:
       - type: Fuse
@@ -1056,6 +1087,7 @@ connectors:
   SP_BRK_FEED:
     style: simple
     type: Splice
+    fits: {awg: 12-10}
     subtype: brake switch feed - 1 to 2
     notes: |-
       ** THIS FIXES A STOCK DEFICIENCY, AND IT IS WORTH BEING EXPLICIT ABOUT. ** Stock fed both brake
@@ -1067,6 +1099,7 @@ connectors:
   SP_BRAKE:
     style: simple
     type: Splice
+    fits: {awg: 12-10}
     subtype: brake lamp feed - two switches, one lamp
     notes: Front and rear switches are in parallel; either one lights the lamp.
 
@@ -1124,9 +1157,14 @@ connectors:
   SP_HI:
     style: simple
     type: Splice
+    fits: {awg: 12-10}
     subtype: high-beam net - lamp plus indicator
     notes: The HI output feeds the headlight filament AND the dash indicator, so the indicator follows the beam rather than the switch. Same shape as stock, which took it off the same net.
 
+  # ⚠️ NOT RATED BECAUSE IT WOULD FAIL. Two 16 AWG are 2.62 sq mm and the 12-10
+  # barrel starts at 3.31. The 16-14 is not the answer: its 2.30mm bore will not
+  # take two. Folding one wire back makes 3.93, which is in range. Pull-test the
+  # crimp, then settle it. [OPEN]
   SP_TAIL:
     style: simple
     type: Splice
@@ -1141,6 +1179,7 @@ connectors:
   SP_MTR:
     style: simple
     type: Splice
+    fits: {awg: 12-10}
     subtype: meter lamp feed - 1 to 2
     notes: |-
       ** THESE LAMPS ARE SWITCHED, NOT PARK-FED. ** The stock node was B00.11, a Br/W double-female
@@ -1152,6 +1191,7 @@ connectors:
   SP_RLY:
     style: simple
     type: Splice
+    fits: {awg: 12-10}
     subtype: relay coil supply - F11 out, 1 to 2
     notes: |-
       ** THIS NODE EXISTS TO SETTLE ISSUE #49. ** The horn relay's coil and the dimmer common used to
@@ -1169,6 +1209,7 @@ connectors:
   SP_INSTR:
     style: simple
     type: Splice
+    fits: {awg: 12-10}
     subtype: instrument feed - 1 to 2
     notes: |-
       F7 feeds BOTH the meter lamps and the neutral lamp, which until 3 Sep 2026 was drawn as two
@@ -1234,6 +1275,7 @@ connectors:
   SP_HEAD:
     style: simple
     type: Splice
+    fits: {awg: 12-10}
     subtype: headlamp supply - feeds both beam relay commons
     notes: |-
       One fused feed, two relay commons. Drawn as a splice rather than by reusing one cable on two
@@ -1243,6 +1285,7 @@ connectors:
   SP_YR:
     style: simple
     type: Splice
+    fits: {awg: 12-10}
     subtype: Y/R coil feed - EI TAP POINT
     notes: |-
       Factory topology preserved - the kill switch output feeds both coils here, which is what makes the
@@ -1652,6 +1695,7 @@ cables:
 
   W_ALT_A:
     <<: *w14
+    od: 2.36  # not TXL - see the note
     colors: [YE]
     notes: |-
       ONE OF TWO SINGLE WIRES, W_ALT_A AND W_ALT_B - the stator's two legs. They are AC and
@@ -1684,7 +1728,7 @@ cables:
       surprise later.
       ⚠️ YELLOW COLLIDES WITH THE SCHEME'S IGNITION ROLE but is kept to match stock. These two are
       isolated in their own connector at the regulator and touch nothing else.
-  W_ALT_B: {<<: *w14, colors: [YE], notes: "The stator's second leg. See W_ALT_A - same wire, same rules, interchangeable with it."}
+  W_ALT_B: {<<: *w14, od: 2.36, colors: [YE], notes: "The stator's second leg. See W_ALT_A - same wire, same rules, interchangeable with it."}
   W_RR_OUT:
     <<: *w12
     colors: [RD]
